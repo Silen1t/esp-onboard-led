@@ -1,0 +1,28 @@
+[package]
+name = "esp-onboard-led"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+description = "Async driver for the built-in RGB (WS2812) LED on ESP32 dev boards, tested on ESP32-S3"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/Silen1t/esp-onboard-led"
+readme = "README.md"
+keywords = ["esp32", "esp32s3", "esp-hal", "ws2812", "no-std"]
+categories = ["embedded", "no-std", "hardware-support"]
+
+[dependencies]
+esp-hal = { version = "1", default-features = false }
+esp-hal-smartled = { version = "0.18", default-features = false }
+smart-leds = "0.4"
+defmt = { version = "1", optional = true }
+
+[features]
+default = []
+defmt = ["dep:defmt", "esp-hal/defmt", "esp-hal-smartled/defmt"]
+unstable = ["esp-hal/unstable"]
+esp32s3 = ["esp-hal/esp32s3", "esp-hal-smartled/esp32s3"]
+# Untested chips
+esp32 = ["esp-hal/esp32", "esp-hal-smartled/esp32"]
+esp32s2 = ["esp-hal/esp32s2", "esp-hal-smartled/esp32s2"]
+esp32c3 = ["esp-hal/esp32c3", "esp-hal-smartled/esp32c3"]
+esp32c6 = ["esp-hal/esp32c6", "esp-hal-smartled/esp32c6"]
